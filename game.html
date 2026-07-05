@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pick One! ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .game-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .options-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .option-box {
+            flex: 1;
+            background: #fff0f5;
+            border: 3px solid #ff8fab;
+            border-radius: 16px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .option-box:hover {
+            transform: scale(1.05);
+            background: #ff8fab;
+            color: white;
+            border-color: #ff477e;
+        }
+
+        .img-frame {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background: #ddd;
+        }
+
+        .img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: pulsePhoto 3s infinite ease-in-out;
+        }
+
+        .option-text {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .results-screen {
+            display: none;
+        }
+
+        .big-heart {
+            font-size: 4rem;
+            animation: bounce 1.2s infinite;
+        }
+
+        @keyframes pulsePhoto {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Floating Hearts Animation */
+        .floating-heart {
+            position: absolute;
+            color: #ff477e;
+            font-size: 1.5rem;
+            animation: floatUp 2s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-card">
+        <div id="game-screen">
+            <h1 id="question">Would you rather...</h1>
+            
+            <div class="options-container">
+                <div class="option-box" onclick="makeChoice('A')">
+                    <div class="img-frame">
+                        <img id="imgA" src="choice1.jpg" alt="Option A">
+                    </div>
+                    <div class="option-text" id="textA">Get Flowers 💐</div>
+                </div>
+
+                <div class="option-box" onclick="makeChoice('B')">
+                    <div class="img-frame">
+                        <img id="imgB" src="choice2.jpg" alt="Option B">
+                    </div>
+                    <div class="option-text" id="textB">Get Food 🍕</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-screen" class="results-screen">
+            <div class="big-heart">💝</div>
+            <h1 style="margin-top: 1rem;">Yay! Game Complete!</h1>
+            <p style="color: #6c757d; font-size: 1.1rem;">No matter what you choose, I'll always love you the most! 😘</p>
+        </div>
+    </div>
+
+    <script>
+        // Define your custom game questions and photos here!
+        const rounds = [
+            {
+                question: "Would you rather have a date night...",
+                textA: "Staying Cozy Inside 🎬",
+                imgA: "cozy.jpg", 
+                textB: "Going Out To Eat 🌮",
+                imgB: "dining.jpg"
+            },
+            {
+                question: "Would you rather travel together to...",
+                textA: "A Relaxing Beach 🏖️",
+                imgA: "beach.jpg",
+                textB: "The Cold Mountains 🏔️",
+                imgB: "mountains.jpg"
+            },
+            {
+                question: "Who do you love more?",
+                textA: "Me 😊",
+                imgA: "girlfriend.jpg", 
+                textB: "Your Cat/Dog/Hobby 🐾",
+                imgB: "hobby.jpg"
+            }
+        ];
+
+        let currentRound = 0;
+
+        function loadRound() {
+            if (currentRound >= rounds.length) {
+                document.getElementById('game-screen').style.display = 'none';
+                document.getElementById('results-screen').style.display = 'block';
+                return;
+            }
+
+            const data = rounds[currentRound];
+            document.getElementById('question').innerText = data.question;
+            document.getElementById('textA').innerText = data.textA;
+            document.getElementById('imgA').src = data.imgA;
+            document.getElementById('textB').innerText = data.textB;
+            document.getElementById('imgB').src = data.imgB;
+        }
+
+        function makeChoice(letter) {
+            createFloatingHeart();
+            currentRound++;
+            
+            // Short delay so she can see the heart effect before changing rounds
+            setTimeout(loadRound, 400);
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = '❤️';
+            heart.style.left = (Math.random() * 60 + 20) + '%';
+            heart.style.top = '40%';
+            document.querySelector('.game-card').appendChild(heart);
+            setTimeout(() => heart.remove(), 2000);
+        }
+
+        // Initialize first round
+        loadRound();
+    </script>
+
+</body>
+</html>
